@@ -17,7 +17,7 @@ cp .env.example .env        # set UPLOAD_PASSWORD at least
 docker compose up -d --build
 ```
 
-The app listens on `127.0.0.1:3000`; set `PORT` in `.env` to change it. Put it behind HTTPS (see below). Browsers only allow Web
+The app listens on `127.0.0.1:3000`. Set `PORT` in `.env` to change the port, and `BIND_ADDRESS=0.0.0.0` to accept connections from other machines. Put it behind HTTPS (see below). Browsers only allow Web
 Crypto and service workers in secure contexts: HTTPS, or `http://localhost`. Over plain HTTP on
 a LAN IP the pages refuse to run.
 
