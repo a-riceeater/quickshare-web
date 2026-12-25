@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickTransfer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<h1>QuickTransfer</h1>
+<noscript><p class="error">JavaScript is required.</p></noscript>
+
+<div id="drop" class="drop">
+  <input type="file" id="file">
+  <p>or drop a file here</p>
+</div>
+<p id="fileinfo"></p>
+
+<p>
+  <label>Expires after <select id="expiry"></select></label>
+</p>
+<p id="pwrow" hidden>
+  <label>Upload password <input type="password" id="password" autocomplete="current-password"></label>
+</p>
+<p>
+  <button id="upload" disabled>Upload</button>
+  <button id="cancel" hidden>Cancel</button>
+</p>
+
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="status"></p>
+
+<div id="result" hidden>
+  <p>Share this link. Anyone with it can download and decrypt the file.</p>
+  <input id="link" readonly>
+  <button id="copy">Copy</button>
+</div>
+</main>
+<script src="/js/qtcrypto.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/upload.js"></script>
+</body>
+</html>

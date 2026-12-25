@@ -1,0 +1,24 @@
+services:
+  quicktransfer:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # Bound to localhost: put a TLS-terminating reverse proxy (or cloudflared) in front.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - quicktransfer-data:/data
+      # To keep files on a specific host disk instead, use a bind mount owned by uid 1000:
+      #   - /srv/quicktransfer:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  quicktransfer-data:

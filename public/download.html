@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QuickTransfer - Download</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<h1>QuickTransfer</h1>
+<noscript><p class="error">JavaScript is required.</p></noscript>
+
+<div id="info" hidden>
+  <p><b>File:</b> <span id="name"></span></p>
+  <p><b>Size:</b> <span id="size"></span></p>
+  <p><b>Expires:</b> <span id="expires"></span></p>
+  <p>
+    <label>Save method <select id="method"></select></label><br>
+    <span id="methodnote" class="muted"></span>
+  </p>
+  <p><button id="download">Download</button></p>
+  <progress id="progress" max="1" value="0" hidden></progress>
+</div>
+<p id="status">Loading...</p>
+<p><a href="/">Send a file</a></p>
+</main>
+<script src="/js/qtcrypto.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/download.js"></script>
+</body>
+</html>

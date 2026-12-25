@@ -1,0 +1,20 @@
+{
+  "name": "quicktransfer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal self-hosted end-to-end encrypted file transfer",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:large": "node test/large.js",
+    "test:browser": "node test/browser/e2e.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
