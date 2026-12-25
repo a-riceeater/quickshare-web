@@ -17,7 +17,7 @@ cp .env.example .env        # set UPLOAD_PASSWORD at least
 docker compose up -d --build
 ```
 
-The app listens on `127.0.0.1:3000`. Put it behind HTTPS (see below). Browsers only allow Web
+The app listens on `127.0.0.1:3000`; set `PORT` in `.env` to change it. Put it behind HTTPS (see below). Browsers only allow Web
 Crypto and service workers in secure contexts: HTTPS, or `http://localhost`. Over plain HTTP on
 a LAN IP the pages refuse to run.
 
@@ -29,7 +29,8 @@ Without Docker you need Node 22.13 or later (24 recommended):
 
 ```sh
 npm ci --omit=dev
-UPLOAD_PASSWORD=secret DATA_DIR=./data node src/server.js
+cp .env.example .env        # read from the working directory; real environment variables win
+npm start
 ```
 
 ## Configuration

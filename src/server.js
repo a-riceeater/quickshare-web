@@ -1,6 +1,13 @@
 import { loadConfig } from './config.js';
 import { createApp } from './app.js';
 
+// Load ./.env when present. Variables already set in the environment take precedence.
+try {
+  process.loadEnvFile();
+} catch (err) {
+  if (err.code !== 'ENOENT') throw err;
+}
+
 const config = loadConfig();
 const { app, cleanup, close } = createApp(config);
 

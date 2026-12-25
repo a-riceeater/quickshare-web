@@ -5,9 +5,11 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      PORT: "3000" # fixed inside the container; PORT in .env sets the host port below
     ports:
       # Bound to localhost: put a TLS-terminating reverse proxy (or cloudflared) in front.
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${PORT:-3000}:3000"
     volumes:
       - quicktransfer-data:/data
       # To keep files on a specific host disk instead, use a bind mount owned by uid 1000:
